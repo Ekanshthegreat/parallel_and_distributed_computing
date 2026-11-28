@@ -67,4 +67,21 @@ end = offsets[node+1]
 
 #### Why contigous memory is faster
 
-When the CPU reads from RAM it loads the entire cache line, commonly 64 bytes on modern processors.
+When the CPU reads an INT from RAM it loads the entire cache line, commonly 64 bytes on modern processors.
+A four-byte integer occupies only a fraction of that cache line. A 64-byte cache line can hold 16 consectuive four-byte integers when suitably aligned.
+
+This means accessing one element can bring the next 15 elements into cache.
+This is called spatial locality - accessing one memory location makes nearby locations likely to be useful soon. CSR exploits spatial locality by storing
+neighouring vertex IDs consecutively.
+
+However, CSR doesn't eliminate all random memory accesses. Graph algs may still need to access vertex properties using irregular vertex IDs.
+
+Adj list vs CSR, 1tb vs 56mb (dependent on average outgoing edges per vertex)
+
+Even tho both have asymptotic space complexity.
+
+#### Disadvantages of CSR
+
+if we add an edge then for the straightforward CSR implementation we have to move many elements and update subsequent offsets.
+
+> Optimizing for fast reads and traversal can make writes and updates more expensive.
