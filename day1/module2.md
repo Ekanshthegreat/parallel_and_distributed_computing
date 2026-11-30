@@ -73,3 +73,24 @@ But there's a circular dependency
 
 We cannot necessarily calculate the final answer in one pass
 Instad we update everyone's rank until the value stabilizes
+
+The stablization is called convergence. Instead of running forever, stop when the difference between successive iterations becomes sufficiently small.
+
+```
+//assuming every vertex has atleast one outgoing edge.
+vector<double> rank(n, 1.0 / n);
+
+for (int iter = 0; iter < 100; iter++) {
+
+    vector<double> next(n, 0.15 / n);
+
+    for (int u = 0; u < n; u++) {
+        for (int v : graph[u]) {
+            next[v] += 0.85 * rank[u]
+                       / graph[u].size();
+        }
+    }
+
+    rank = next;
+}
+```
