@@ -79,3 +79,7 @@ Synchronization still required
 Incremental computation is not automatically faster. If a graph changes dramatically the cost of tracking and updating previous calculations could exceed the cost of simply recomputing everything.
 
 ### Connection to experience
+
+worked with dependency graphs to determine resource migration ordering and rewrite references.
+
+> Interesting aspect would be how systems reason about the effects of changes. Explore that at the graph processing level and runtime level.
